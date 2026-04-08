@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maggi Recipe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+            background: #fff8e1;
+        }
+        h1 { color: #e65100; }
+        h3 { color: #f57c00; }
+        li { margin: 8px 0; }
+        .info {
+            background: #ffe0b2;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🍜 {{ recipe.name }}</h1>
+    <div class="info">
+        <p>⏱ Time: <b>{{ recipe.time }}</b></p>
+        <p>🍽 Serves: <b>{{ recipe.serves }}</b></p>
+    </div>
+    <h3>🛒 Ingredients</h3>
+    <ul>
+        {% for item in ingredients %}
+        <li>{{ item.item }}</li>
+        {% endfor %}
+    </ul>
+    <h3>📋 Steps</h3>
+    <ol>
+        {% for step in steps %}
+        <li>{{ step.instruction }}</li>
+        {% endfor %}
+    </ol>
+</body>
+</html>
