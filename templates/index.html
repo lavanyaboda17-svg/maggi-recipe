@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Maggi Recipe</title>
+    <title>Recipes</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -10,32 +10,40 @@
             background: #fff8e1;
         }
         h1 { color: #e65100; }
-        h3 { color: #f57c00; }
-        li { margin: 8px 0; }
-        .info {
+        .card {
             background: #ffe0b2;
             padding: 10px;
             border-radius: 8px;
+            margin: 10px 0;
+        }
+        a { text-decoration: none; color: #e65100; }
+        button {
+            background: #e65100;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
-    <h1>🍜 {{ recipe.name }}</h1>
-    <div class="info">
-        <p>⏱ Time: <b>{{ recipe.time }}</b></p>
-        <p>🍽 Serves: <b>{{ recipe.serves }}</b></p>
+    <h1>🍜 All Recipes</h1>
+
+    <a href="/add"><button>➕ Add New Recipe</button></a>
+
+    <br><br>
+
+    {% for r in recipes %}
+    <div class="card">
+        <a href="/recipe/{{ r.id }}"><h3>{{ r.name }}</h3></a>
+        <p>⏱ {{ r.time }} | 🍽 {{ r.serves }}</p>
     </div>
-    <h3>🛒 Ingredients</h3>
-    <ul>
-        {% for item in ingredients %}
-        <li>{{ item.item }}</li>
-        {% endfor %}
-    </ul>
-    <h3>📋 Steps</h3>
-    <ol>
-        {% for step in steps %}
-        <li>{{ step.instruction }}</li>
-        {% endfor %}
-    </ol>
+    {% endfor %}
+
+    {% if recipes|length == 0 %}
+    <p>No recipes yet! Add one 👆</p>
+    {% endif %}
+
 </body>
 </html>
