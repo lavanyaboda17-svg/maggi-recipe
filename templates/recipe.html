@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ recipe.name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+            background: #fff8e1;
+        }
+        h1 { color: #e65100; }
+        h3 { color: #f57c00; }
+        li { margin: 8px 0; }
+        .info {
+            background: #ffe0b2;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        a { text-decoration: none; color: #e65100; }
+        .rating-form {
+            background: #ffe0b2;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        button {
+            background: #e65100;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <a href="/">⬅ Back</a>
+    <h1>🍜 {{ recipe.name }}</h1>
+    <div class="info">
+        <p>⏱ Time: <b>{{ recipe.time }}</b></p>
+        <p>🍽 Serves: <b>{{ recipe.serves }}</b></p>
+        <p>⭐ Rating: <b>{{ "%.1f"|format(recipe.rating) }}/5</b> ({{ recipe.total_ratings }} ratings)</p>
+    </div>
+
+    <h3>🛒 Ingredients</h3>
+    <ul>
+        {% for item in ingredients %}
+        <li>{{ item.item }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>📋 Steps</h3>
+    <ol>
+        {% for step in steps %}
+        <li>{{ step.instruction }}</li>
+        {% endfor %}
+    </ol>
+
+    <!-- Rating Form -->
+    <div class="rating-form">
+        <h3>⭐ Rate this Recipe</h3>
+        <form action="/rate/{{ recipe.id }}" method="POST">
+            <select name="rating">
+                <option value="1">⭐ 1</option>
+                <option value="2">⭐⭐ 2</option>
+                <option value="3">⭐⭐⭐ 3</option>
+                <option value="4">⭐⭐⭐⭐ 4</option>
+                <option value="5">⭐⭐⭐⭐⭐ 5</option>
+            </select>
+            <button type="submit">Submit Rating</button>
+        </form>
+    </div>
+
+</body>
+</html>

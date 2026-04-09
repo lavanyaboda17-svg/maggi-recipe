@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Recipe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+            background: #fff8e1;
+        }
+        h1 { color: #e65100; }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #e65100;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        a { text-decoration: none; color: #e65100; }
+    </style>
+</head>
+<body>
+    <a href="/">⬅ Back</a>
+    <h1>➕ Add New Recipe</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Recipe Name" required>
+        <input type="text" name="time" placeholder="Cooking Time (e.g. 5 Minutes)" required>
+        <input type="text" name="serves" placeholder="Serves (e.g. 2 People)" required>
+        <textarea name="ingredients" rows="4" placeholder="Ingredients (comma separated e.g. 1 egg, 1 cup flour)" required></textarea>
+        <textarea name="steps" rows="4" placeholder="Steps (comma separated e.g. Boil water, Add noodles)" required></textarea>
+        <button type="submit">Add Recipe</button>
+    </form>
+
+</body>
+</html>
